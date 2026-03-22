@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Flores Amarillas - Detalle Virtual Especial</title>
+    <!-- Fuentes Elegantes y Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (Iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fff9e8 0%, #fef3d6 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Fondo con pétalos sutiles animados */
+        .petal-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,235,120,0.6) 0%, rgba(255,215,0,0.3) 100%);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(45deg);
+            filter: blur(1px);
+            animation: floatPetal linear infinite;
+            opacity: 0.6;
+            width: 15px;
+            height: 15px;
+        }
+
+        @keyframes floatPetal {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* Tarjeta principal */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 252, 240, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 68px 48px 68px 48px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,215,0,0.3) inset, 0 0 0 3px rgba(255,245,190,0.6) inset;
+            padding: 1.8rem;
+            transition: all 0.4s ease;
+            animation: cardGlow 3s infinite alternate;
+        }
+
+        @keyframes cardGlow {
+            0% {
+                box-shadow: 0 30px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,215,0,0.4) inset;
+            }
+            100% {
+                box-shadow: 0 40px 60px rgba(0,0,0,0.25), 0 0 0 3px rgba(255,230,90,0.7) inset;
+            }
+        }
+
+        /* Sección de flores animadas */
+        .flower-area {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .flower {
+            position: relative;
+            width: 85px;
+            height: 85px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: gentleSway 4s infinite ease-in-out;
+            transform-origin: center bottom;
+        }
+
+        .flower:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        .flower:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes gentleSway {
+            0%, 100% {
+                transform: rotate(0deg) translateY(0);
+            }
+            50% {
+                transform: rotate(4deg) translateY(-5px);
+            }
+        }
+
+        .flower:hover {
+            transform: scale(1.1) rotate(2deg);
+            filter: drop-shadow(0 10px 8px rgba(0,0,0,0.2));
+        }
+
+        .petal-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Pétalos individuales SVG simulados con CSS */
+        .floral-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Centro de la flor con brillo */
+        .center-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ffb347, #ff8c00);
+            border-radius: 50%;
+            box-shadow: 0 0 12px #ffdd77;
+            z-index: 2;
+            animation: pulseCenter 1.8s infinite;
+        }
+
+        @keyframes pulseCenter {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+
+        /* Texto principal */
+        .greeting {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #c47e2a;
+            margin: 10px 0 5px;
+            text-shadow: 2px 2px 8px rgba(255,200,100,0.6);
+            letter-spacing: 2px;
+        }
+
+        .date-highlight {
+            text-align: center;
+            font-size: 1rem;
+            background: #fae67270;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 20px;
+            padding: 5px 20px;
+            border-radius: 40px;
+            color: #b45f1b;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Frase de los pecados capitales transformada */
+        .sin-card {
+            background: rgba(30, 20, 10, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 1.5rem;
+            margin: 20px 0;
+            border-left: 6px solid #ffd966;
+            border-right: 2px solid #ffcc55;
+            transition: all 0.3s;
+            color: #fff9e6;
+            box-shadow: 0 12px 18px -8px rgba(0,0,0,0.3);
+        }
+
+        .sin-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #ffe5a3;
+        }
+
+        .sin-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .sin-item {
+            background: rgba(255,235,180,0.15);
+            border-radius: 60px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s;
+            border: 1px solid rgba(255,210,90,0.5);
+        }
+
+        .sin-item i {
+            font-size: 1.2rem;
+            color: #ffc857;
+            width: 28px;
+            text-align: center;
+        }
+
+        .sin-item:hover {
+            background: #e6b42240;
+            transform: translateX(5px);
+        }
+
+        .quote-special {
+            font-style: italic;
+            font-size: 1rem;
+            text-align: center;
+            padding: 15px 5px 5px;
+            border-top: 1px dashed #ffcd7e;
+            margin-top: 12px;
+            color: #fff0c0;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .quote-special i {
+            color: #ffd966;
+            margin: 0 4px;
+        }
+
+        /* Frase personalizada principal */
+        .personal-message {
+            background: #fff4e0;
+            border-radius: 40px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #a2591c;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #ffdd99;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .personal-message::before {
+            content: "✿";
+            font-size: 70px;
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            opacity: 0.1;
+            color: #f0b27a;
+            transform: rotate(15deg);
+        }
+
+        .btn-prestaciones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0 15px;
+        }
+
+        .prest-btn {
+            background: #ffd966cc;
+            backdrop-filter: blur(5px);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #6b3e12;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            box-shadow: 0 5px 8px rgba(0,0,0,0.1);
+        }
+
+        .prest-btn:hover {
+            background: #ffcd4a;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+
+        /* Área interactiva sorpresa */
+        .surprise-area {
+            background: #2b241a30;
+            border-radius: 40px;
+            padding: 12px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #835e2c;
+            font-weight: 500;
+            transition: all 0.4s;
+        }
+
+        #surpriseBtn {
+            background: #ebb752;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        #surpriseMessage {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            background: #fffaec;
+            border-radius: 30px;
+            padding: 8px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Animación de entrada */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-container > * {
+            animation: fadeSlideUp 0.6s ease forwards;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 20px;
+            color: #b87b3a;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 480px) {
+            .card-container {
+                padding: 1rem;
+            }
+            .greeting {
+                font-size: 1.5rem;
+            }
+            .sin-item {
+                font-size: 0.7rem;
+            }
+            .flower {
+                width: 65px;
+                height: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="petal-bg" id="petalBg"></div>
+
+    <div class="card-container">
+        <!-- Flores animadas interactivas -->
+        <div class="flower-area">
+            <div class="flower" id="flower1">
+                <svg class="floral-svg" viewBox="0 0 100 100">
+                    <g fill="#F9E076" stroke="#E5B82B" stroke-width="1.5">
+                        <ellipse cx="50" cy="38" rx="18" ry="28" transform="rotate(0,50,50)" fill="#FFE484" stroke="#E5B82B"/>
+                        <ellipse cx="50" cy="38" rx="18" ry="28" transform="rotate(72,50,50)" fill="#FFE070"/>
+                        <ellipse cx="50" cy="38" rx="18" ry="28" transform="rotate(144,50,50)" fill="#FFDA5C"/>
+                        <ellipse cx="50" cy="38" rx="18" ry="28" transform="rotate(216,50,50)" fill="#FFD44A"/>
+                        <ellipse cx="50" cy="38" rx="18" ry="28" transform="rotate(288,50,50)" fill="#FFCE38"/>
+                    </g>
+                </svg>
+                <div class="center-glow"></div>
+            </div>
+            <div class="flower" id="flower2">
+                <svg class="floral-svg" viewBox="0 0 100 100">
+                    <g fill="#FFE68F" stroke="#E0A82B">
+                        <ellipse cx="50" cy="38" rx="20" ry="30" transform="rotate(0,50,50)" fill="#FFE68F"/>
+                        <ellipse cx="50" cy="38" rx="20" ry="30" transform="rotate(72,50,50)" fill="#FFDF7A"/>
+                        <ellipse cx="50" cy="38" rx="20" ry="30" transform="rotate(144,50,50)" fill="#FFD96A"/>
+                        <ellipse cx="50" cy="38" rx="20" ry="30" transform="rotate(216,50,50)" fill="#FFD25A"/>
+                        <ellipse cx="50" cy="38" rx="20" ry="30" transform="rotate(288,50,50)" fill="#FFCB4A"/>
+                    </g>
+                </svg>
+                <div class="center-glow"></div>
+            </div>
+            <div class="flower" id="flower3">
+                <svg class="floral-svg" viewBox="0 0 100 100">
+                    <g fill="#FFDD77" stroke="#DEA82A">
+                        <ellipse cx="50" cy="38" rx="16" ry="26" transform="rotate(0,50,50)" fill="#FFE294"/>
+                        <ellipse cx="50" cy="38" rx="16" ry="26" transform="rotate(72,50,50)" fill="#FFDC7E"/>
+                        <ellipse cx="50" cy="38" rx="16" ry="26" transform="rotate(144,50,50)" fill="#FFD468"/>
+                        <ellipse cx="50" cy="38" rx="16" ry="26" transform="rotate(216,50,50)" fill="#FFCC58"/>
+                        <ellipse cx="50" cy="38" rx="16" ry="26" transform="rotate(288,50,50)" fill="#FFC44A"/>
+                    </g>
+                </svg>
+                <div class="center-glow"></div>
+            </div>
+        </div>
+
+        <div class="greeting">
+            🌻 21 de Marzo 🌼
+        </div>
+        <div style="text-align: center;">
+            <span class="date-highlight"><i class="fas fa-seedling"></i> Día de las Flores Amarillas <i class="fas fa-sun-plant-wilt"></i></span>
+        </div>
+
+        <!-- Frase única de los pecados capitales con referencias a flores amarillas -->
+        <div class="sin-card">
+            <div class="sin-title">
+                <i class="fas fa-crown"></i> Los Siete Pecados Florales <i class="fas fa-feather-alt"></i>
+            </div>
+            <div class="sin-list">
+                <div class="sin-item"><i class="fas fa-heartbeat"></i> Lujuria: pétalos que desnudan el alma.</div>
+                <div class="sin-item"><i class="fas fa-utensils"></i> Gula: néctar dorado que embriaga sin fin.</div>
+                <div class="sin-item"><i class="fas fa-coins"></i> Avaricia: guardar cada rayo de sol en un capullo.</div>
+                <div class="sin-item"><i class="fas fa-bed"></i> Pereza: el letargo perfumado de un campo amarillo.</div>
+                <div class="sin-item"><i class="fas fa-fire"></i> Ira: el fuego oculto en el centro del girasol.</div>
+                <div class="sin-item"><i class="fas fa-heart"></i> Envidia: anhelar la luz que otra flor atesora.</div>
+                <div class="sin-item"><i class="fas fa-chart-line"></i> Soberbia: erguirse como la flor más alta hacia el sol.</div>
+            </div>
+            <div class="quote-special">
+                <i class="fas fa-quote-left"></i> Mas todos ellos, al florecer en amarillo, se convierten en virtudes: porque la entrega de una flor disuelve la oscuridad, y hoy, 21 de marzo, cada pecado es promesa de primavera. <i class="fas fa-quote-right"></i>
+            </div>
+        </div>
+
+        <!-- Frase bonita referencial a flores amarillas y los pecados capitales redimidos -->
+        <div class="personal-message">
+            <i class="fas fa-leaf" style="color: #dba13a;"></i> “Como la soberbia del girasol que mira al cielo, la lujuria de su fragancia que enamora sin tocar, y la avaricia de guardar la luz: todo pecado en flor amarilla es un poema eterno. Hoy te regalo esta primavera en siete versos prohibidos, porque solo tú haces que hasta los pecados brillen con ternura.”
+            <div style="margin-top: 8px; font-size: 0.85rem;"><i class="fas fa-star-of-life"></i> Para mi amiga especial, con todo el brillo del sol de marzo <i class="fas fa-star-of-life"></i></div>
+        </div>
+
+        <!-- Prestaciones y detalles interactivos -->
+        <div class="btn-prestaciones">
+            <button class="prest-btn" id="lluviaBtn"><i class="fas fa-cloud-sun-rain"></i> Lluvia de pétalos</button>
+            <button class="prest-btn" id="musicaBtn"><i class="fas fa-music"></i> Melodía floral</button>
+            <button class="prest-btn" id="brilloBtn"><i class="fas fa-lightbulb"></i> Brillo extra</button>
+        </div>
+
+        <div class="surprise-area">
+            <i class="fas fa-gift"></i> Toque mágico especial
+            <button id="surpriseBtn"><i class="fas fa-hand-sparkles"></i> Revelar secreto amarillo</button>
+            <div id="surpriseMessage"></div>
+        </div>
+        <footer>
+            🌼 Detalle virtual con esencia dorada — 21 de marzo, Día de las Flores Amarillas 🌼
+        </footer>
+    </div>
+
+    <script>
+        // Generar fondo de pétalos animados
+        function createPetalBackground() {
+            const container = document.getElementById('petalBg');
+            const petalCount = 45;
+            for (let i = 0; i < petalCount; i++) {
+                let petal = document.createElement('div');
+                petal.classList.add('petal');
+                const size = Math.random() * 18 + 8;
+                petal.style.width = size + 'px';
+                petal.style.height = size + 'px';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = Math.random() * 8 + 5 + 's';
+                petal.style.animationDelay = Math.random() * 12 + 's';
+                petal.style.opacity = Math.random() * 0.5 + 0.2;
+                petal.style.background = `radial-gradient(circle, rgba(255, 220, 80, ${Math.random() * 0.5 + 0.3}) 0%, rgba(255, 180, 30, 0.5) 100%)`;
+                container.appendChild(petal);
+            }
+        }
+        createPetalBackground();
+
+        // Interacción de las flores: mensaje emergente con referencia a pecados
+        const flowers = document.querySelectorAll('.flower');
+        const sinQuotes = [
+            "Soberbia de girasol: siempre mirando hacia tu luz ✨",
+            "Lujuria amarilla: el perfume que roba suspiros 💛",
+            "Avaricia dorada: quiero guardar cada pétalo de tu sonrisa",
+            "Gula de miel: endulzas hasta mis pecados capitales",
+            "Ira del sol: quema todo menos tu alegría",
+            "Envidia: de cualquier flor que no sea tan radiante como tú",
+            "Pereza: quedarme eternamente en este campo amarillo contigo"
+        ];
+        flowers.forEach((flower, idx) => {
+            flower.addEventListener('click', () => {
+                const randomIdx = (idx + Math.floor(Math.random() * sinQuotes.length)) % sinQuotes.length;
+                showToast(sinQuotes[randomIdx]);
+            });
+        });
+
+        function showToast(msg) {
+            let toast = document.createElement('div');
+            toast.innerText = msg;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '20px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = '#f7e05ecc';
+            toast.style.color = '#6a3e12';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '60px';
+            toast.style.fontWeight = 'bold';
+            toast.style.fontSize = '0.9rem';
+            toast.style.backdropFilter = 'blur(12px)';
+            toast.style.zIndex = '1000';
+            toast.style.fontFamily = 'Poppins, sans-serif';
+            toast.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+            toast.style.borderLeft = '4px solid #ffb347';
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 500);
+            }, 2200);
+        }
+
+        // Prestación 1: Lluvia de pétalos intensa
+        document.getElementById('lluviaBtn').addEventListener('click', () => {
+            for (let i = 0; i < 60; i++) {
+                let extraPetal = document.createElement('div');
+                extraPetal.classList.add('petal');
+                extraPetal.style.width = (Math.random() * 20 + 6) + 'px';
+                extraPetal.style.height = (Math.random() * 20 + 6) + 'px';
+                extraPetal.style.left = Math.random() * 100 + '%';
+                extraPetal.style.animationDuration = Math.random() * 3 + 2 + 's';
+                extraPetal.style.animationDelay = '0s';
+                extraPetal.style.opacity = '0.9';
+                extraPetal.style.backgroundColor = 'transparent';
+                extraPetal.style.background = `radial-gradient(circle, #ffec80, #ffc107)`;
+                extraPetal.style.filter = 'drop-shadow(0 0 2px gold)';
+                document.getElementById('petalBg').appendChild(extraPetal);
+                setTimeout(() => extraPetal.remove(), 4000);
+            }
+            showToast("🌼 ¡Una lluvia dorada de flores amarillas! 🌼");
+        });
+
+        // Prestación 2: Melodía floral (sin sonido real, efecto visual rítmico)
+        let musicActive = false;
+        const musicaBtn = document.getElementById('musicaBtn');
+        let intervalMusic;
+        musicaBtn.addEventListener('click', () => {
+            if (!musicActive) {
+                musicActive = true;
+                musicaBtn.innerHTML = '<i class="fas fa-stop"></i> Detener melodía';
+                showToast("🎵 Melodía floral: siente el ritmo de los pétalos amarillos 🎵");
+                let count = 0;
+                intervalMusic = setInterval(() => {
+                    const flores = document.querySelectorAll('.flower');
+                    flores.forEach((fl, index) => {
+                        if (count % 2 === 0) {
+                            fl.style.transform = 'scale(1.05) rotate(2deg)';
+                        } else {
+                            fl.style.transform = 'scale(1) rotate(0deg)';
+                        }
+                    });
+                    count++;
+                    if (count > 12) count = 0;
+                }, 400);
+            } else {
+                clearInterval(intervalMusic);
+                musicActive = false;
+                musicaBtn.innerHTML = '<i class="fas fa-music"></i> Melodía floral';
+                document.querySelectorAll('.flower').forEach(fl => fl.style.transform = '');
+                showToast("🌸 Melodía detenida, pero el campo floral sigue radiante 🌸");
+            }
+        });
+
+        // Prestación 3: Brillo extra (efecto de resplandor en todo el card)
+        document.getElementById('brilloBtn').addEventListener('click', () => {
+            const card = document.querySelector('.card-container');
+            card.style.transition = 'box-shadow 0.2s';
+            card.style.boxShadow = '0 0 30px 12px rgba(255, 215, 0, 0.8), 0 30px 50px rgba(0,0,0,0.3)';
+            setTimeout(() => {
+                card.style.boxShadow = '0 30px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,215,0,0.3) inset';
+            }, 1000);
+            showToast("✨ Brillo extra: la esencia dorada te ilumina ✨");
+            // crear destellos
+            for (let i = 0; i < 20; i++) {
+                let spark = document.createElement('div');
+                spark.innerText = '✦';
+                spark.style.position = 'fixed';
+                spark.style.left = Math.random() * 100 + '%';
+                spark.style.top = Math.random() * 100 + '%';
+                spark.style.fontSize = Math.random() * 18 + 12 + 'px';
+                spark.style.color = '#ffd966';
+                spark.style.pointerEvents = 'none';
+                spark.style.zIndex = '999';
+                spark.style.opacity = '0.8';
+                spark.style.animation = 'floatPetal 1s ease-out forwards';
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 1000);
+            }
+        });
+
+        // Sorpresa final con frase especial referente a pecados y flores amarillas
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseDiv = document.getElementById('surpriseMessage');
+        let surpriseUsed = false;
+        surpriseBtn.addEventListener('click', () => {
+            if (!surpriseUsed) {
+                surpriseDiv.innerHTML = '<i class="fas fa-feather-alt"></i> "Los siete pecados capitales se vuelven versos cuando los escribes con pétalos amarillos. Hoy, 21 de marzo, tu amistad convierte cada sombra en un ramo de sol. Porque en tu risa florece hasta la soberbia más bella." 🌻✨';
+                surpriseDiv.style.background = '#fff3cf';
+                surpriseDiv.style.padding = '12px';
+                surpriseDiv.style.borderRadius = '32px';
+                surpriseDiv.style.color = '#b3622e';
+                surpriseUsed = true;
+                showToast("💛 Secreto revelado: La magia de las flores amarillas eternas 💛");
+            } else {
+                showToast("Ya conoces el secreto dorado, ¡disfrútalo siempre!");
+            }
+        });
+
+        // Animación extra al cargar: centrar con efecto de bienvenida
+        window.addEventListener('load', () => {
+            showToast("💐 ¡Feliz 21 de marzo! Día de las Flores Amarillas 💐");
+            // Añadir movimiento adicional a las flores con hover suave
+        });
+    </script>
+</body>
+</html>
